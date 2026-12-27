@@ -13,6 +13,7 @@ Double-clique sur `index.html` (Chrome ou Edge). Tout marche sans serveur, mini-
 - `data/` : prix, marché, ladder et stuff des meilleurs. Ce sont les seuls fichiers à mettre à jour régulièrement.
 - `outils/construire.py` : refait le site quand l'artefact change.
 - `outils/donnees.py` : écrit une donnée dans `data/`, après contrôle.
+- `outils/maj.py` : recopie chaque jour les données de l'artefact dans `data/`.
 
 ## Personnages
 Ils restent dans le navigateur. Pour les transférer : menu du personnage, « Copier son code », puis « Charger le code d'un ami » sur l'autre appareil.
