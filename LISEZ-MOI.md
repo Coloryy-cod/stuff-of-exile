@@ -11,6 +11,8 @@ Double-clique sur `index.html` (Chrome ou Edge). Tout marche sans serveur, mini-
 - `index.html`, `build`, `cours`, `habit`, `icones`, `ladder`, `passifs`, `vendre` : repris de l'artefact, qui reste la base.
 - `site/` : ce que le site ajoute (données, mini-fenêtre).
 - `data/` : prix, marché, ladder et stuff des meilleurs. Ce sont les seuls fichiers à mettre à jour régulièrement.
+- `site/mini.js` : la mini-fenêtre ; `site/scan.js` : lit le code copié sur poe.ninja (« Copy PoB code »).
+- `outils/soe.js`, `outils/soe-export.js` : règles de verdict ajoutées au moteur, insérées dans `index.html` par `construire.py`.
 - `outils/construire.py` : refait le site quand l'artefact change.
 - `outils/donnees.py` : écrit une donnée dans `data/`, après contrôle.
 - `outils/maj.py` : recopie chaque jour les données de l'artefact dans `data/`.

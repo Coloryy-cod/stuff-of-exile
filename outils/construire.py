@@ -26,19 +26,22 @@ JA = "L=split(S.cin).slice(0,12).map(t=>{"
 i = t.index(JA) + len(JA) - 1; j = t.index("return Object.assign(c.find(x=>x.s==want[k])||d,{k,sl})}", i)
 fin = "return Object.assign(c.find(x=>x.s==want[k])||d,{k,sl})}"
 jauge = t[i:j + len(fin)]
+# l'objet que tu portes déjà est comparé à lui-même, dans quelque emplacement qu'il soit
+jauge2 = jauge.replace('c.find(x=>x.s==want[k])||d', 'c.find(x=>x.s==want[k])||c.find(x=>pareil(o,it(x.s)))||(o.uni?0:c.find(x=>it(x.s)?.name==o.name))||d')
+if jauge2 == jauge: sys.exit("jauge : choix de l'emplacement introuvable")
+lis = lambda f: open(f'{ICI}/{f}', encoding='utf8').read().rstrip('\n')
 
 retouche('index.html', [
  # le pont remplace les fonctions fournies par Claude, avant tout autre script
  ('<title>Stuff of Exile</title>', '<title>Stuff of Exile</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="habit/logo.webp">\n<script src="site/pont.js"></script><link rel="stylesheet" href="site/site.css">'),
  # une seule façon de juger un objet, partagée par l'onglet Comparer et la mini-fenêtre
  (JA + jauge[1:] + ')', 'L=split(S.cin).slice(0,12).map(jauge)'),
- ('function rCmp0(){const ref=k=>!!vp?.tc?.[k],', 'const ref=k=>!!vp?.tc?.[k],jauge=t=>' + jauge + ',\navisDe=(r,cur,same)=>' + avis + ';\nfunction rCmp0(){const '),
+ ('function rCmp0(){const ref=k=>!!vp?.tc?.[k],', 'const ref=k=>!!vp?.tc?.[k],jauge=t=>' + jauge2 + ',\navis0=(r,cur,same)=>' + avis + ';\n' + lis('soe.js') + '\nfunction rCmp0(){const '),
  ('v=' + avis, 'v=avisDe(r,cur,same)'),
- ('window.claude?.hot?.snapshot(', """window.SOE={/* prêté à la mini-fenêtre */E,n1,n0,sg,col,nt,EL,SL,nom:()=>P().name,niveau:()=>P().lvl,resist:()=>P().sheet,porte:s=>it(s),
-juge:(t,s)=>{const L=split(t);if(!L.length)return null;const k=L[0].slice(0,300);if(s)want[k]=s;return avec(()=>{const r=jauge(L[0]);if(r.bad)return{bad:1,nom:r.o.name,cls:r.o.cls};const cur=it(r.s),same=cur&&(cur.raw.trim()==r.o.raw.trim()||cur.name==r.o.name&&cur.base==r.o.base);return{...r,cur,same,avis:avisDe(r,cur,same),lignes:rows(r.o,cur,r.s)[0],coul:rcol(r.o),dpsOK:gk(r.s)!='w3'&&(r.s=='w1'||Math.abs(r.dps)>.05),dpsNom:isA()?'DPS':'Puissance'}})},
-compare:t=>{const L=split(t);if(!L.length)return;S.cin=$('cin').value=[L[0],...split(S.cin).filter(x=>x!=L[0])].slice(0,12).join('\\n\\n');tab='cmp';upd();scrollTo(0,0)}};
-window.claude?.hot?.snapshot("""),
- ('</script></body></html>', '</script>\n<script src="site/mini.js"></script></body></html>'),
+ ('const cur=it(r.s),same=cur&&(cur.raw.trim()==r.o.raw.trim()||cur.name==r.o.name&&cur.base==r.o.base),wp=', 'const cur=it(r.s),same=pareil(r.o,cur),wp='),
+ ("why=same||!cur||r.no?''", "why=v[2]?v[2]:same||!cur||r.no?''"),
+ ('window.claude?.hot?.snapshot(', lis('soe-export.js') + '\nwindow.claude?.hot?.snapshot('),
+ ('</script></body></html>', '</script>\n<script src="site/scan.js"></script><script src="site/mini.js"></script></body></html>'),
  # premier passage : un accueil vide, pas le personnage de l'auteur. Dès qu'un vrai personnage existe, la fiche vide disparaît
  ("const seed=()=>{const p=mk('Duelist Cyclone',{...RAW},{id:'duel',savedAt:0,sheet:{life:1003,fire:72,cold:95,light:67,chaos:0,str:86,dex:74,int:37},orbs:{ex:21,ch:5,div:2}});p.par.dps=5466;p.v3=1;",
   "const neuf=p=>p.id=='vide'&&p.name=='Ton personnage'&&!Object.keys(p.items).length&&!p.sheet.life,seed=()=>{const p=mk('Ton personnage',{},{id:'vide',savedAt:0,lvl:1,build:'attaque',cls:'',skill:'',sheet:{life:0,fire:0,cold:0,light:0,chaos:0,str:0,dex:0,int:0}});p.v3=1;"),
@@ -46,7 +49,7 @@ window.claude?.hot?.snapshot("""),
  ('upd=()=>{calcule();', 'upd=()=>{if(S.ps.length>1)S.ps=S.ps.filter(p=>p.id==S.cur||!neuf(p));calcule();'),
  ('<section id="t-moi">', """<section id="bienvenue"><h2>Bienvenue</h2><p>Ajoute ton personnage : chaque pièce reçoit une note, et tu sais quoi changer en premier.</p><div class="row"><button data-do="new" class="go">Nouveau personnage</button><button data-do="load">Charger un code</button></div><p class="s dim">Tu l'as déjà sur la version Claude, ou un ami t'a envoyé le sien ? Choisis «&nbsp;Charger un code&nbsp;». Ton personnage reste dans ce navigateur.</p></section>\n<section id="t-moi">"""),
  # Comparer : la mini-fenêtre d'abord, puis le texte collé
- ('<h2>Comparer des objets</h2>', '<h2>Comparer des objets</h2>\n<div class="mini-pub"><div><b>En jeu, sans quitter PoE2</b><p id="mini-info">La mini-fenêtre reste devant le jeu : <kbd>Ctrl</kbd> + <kbd>C</kbd> sur un objet, un clic, et tu as le verdict.</p></div><button class="go" data-mini="1">Ouvrir la mini-fenêtre</button></div>'),
+ ('<h2>Comparer des objets</h2>', '<h2>Comparer des objets</h2>\n<div class="mini-pub"><div><b>En jeu, sans quitter PoE2</b><p id="mini-info">La mini-fenêtre reste devant le jeu : <kbd>Ctrl</kbd> + <kbd>C</kbd> sur un objet, un clic, et tu sais s\'il faut le garder, le vendre ou le jeter. Elle met aussi à jour tout ton stuff d\'un coup.</p></div><button class="go" data-mini="1">Ouvrir la mini-fenêtre</button></div>'),
  ("C'est exact et ça n'utilise pas Claude. Ce que Claude a lu apparaît aussi ici : corrige une valeur et la comparaison suit.", 'Tu peux corriger une valeur : la comparaison suit.'),
  # Vendre : texte copié en jeu, pas de capture
  ("Capture l'objet à vendre, en jeu ou sur le site de trade, puis colle-le ici. Tu obtiens son prix en Exalted et sa tendance.", "En jeu, fais Ctrl+C sur l'objet à vendre, puis Ctrl+V ici. Tu obtiens son prix en Exalted et sa tendance."),
