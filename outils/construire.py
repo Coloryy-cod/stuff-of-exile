@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Fabrique le site autonome à partir des fichiers de l'artefact Stuff of Exile.
+   python construire.py DOSSIER_ARTEFACT DOSSIER_SITE
+   Le moteur (lecture d'objet, notes, comparaison) reste celui de l'artefact : seules les
+   parties qui dépendent de Claude sont remplacées. Chaque retouche vérifie qu'elle trouve
+   son texte exactement une fois : si l'artefact change trop, le script s'arrête et le dit."""
+import os, shutil, sys
+src, out = sys.argv[1:3]
+ICI = os.path.dirname(os.path.abspath(__file__))
+for d in ('build', 'cours', 'habit', 'icones', 'ladder', 'passifs', 'vendre'):
+    shutil.copytree(f'{src}/{d}', f'{out}/{d}', dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.json') if d == 'ladder' else None)
+
+def retouche(f, regles):
+    t = open(f'{src}/{f}', encoding='utf8').read()
+    for a, b in regles:
+        n = t.count(a)
+        if n != 1: sys.exit(f'{f} : trouvé {n} fois au lieu de 1 : {a[:90]!r}')
+        t = t.replace(a, b)
+    open(f'{out}/{f}', 'w', encoding='utf8', newline='\n').write(t)
+
+AVIS_A = "v=same?[ref(r.s)?'Ta référence, verrouillée':\"C'est ton objet actuel\",'dim']:r.no?"
+AVIS_B = "[ref(r.s)?'Garde ta référence':'Garde le tien','bad']"
+t = open(f'{src}/index.html', encoding='utf8').read()
+i = t.index(AVIS_A); avis = t[i + 2:t.index(AVIS_B, i) + len(AVIS_B)]
+JA = "L=split(S.cin).slice(0,12).map(t=>{"
+i = t.index(JA) + len(JA) - 1; j = t.index("return Object.assign(c.find(x=>x.s==want[k])||d,{k,sl})}", i)
+fin = "return Object.assign(c.find(x=>x.s==want[k])||d,{k,sl})}"
+jauge = t[i:j + len(fin)]
+
+retouche('index.html', [
+ # le pont remplace les fonctions fournies par Claude, avant tout autre script
+ ('<title>Stuff of Exile</title>', '<title>Stuff of Exile</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="habit/logo.webp">\n<script src="site/pont.js"></script><link rel="stylesheet" href="site/site.css">'),
+ # une seule façon de juger un objet, partagée par l'onglet Comparer et la mini-fenêtre
+ (JA + jauge[1:] + ')', 'L=split(S.cin).slice(0,12).map(jauge)'),
+ ('function rCmp0(){const ref=k=>!!vp?.tc?.[k],', 'const ref=k=>!!vp?.tc?.[k],jauge=t=>' + jauge + ',\navisDe=(r,cur,same)=>' + avis + ';\nfunction rCmp0(){const '),
+ ('v=' + avis, 'v=avisDe(r,cur,same)'),
+ ('window.claude?.hot?.snapshot(', """window.SOE={/* prêté à la mini-fenêtre */E,n1,n0,sg,col,nt,EL,SL,nom:()=>P().name,niveau:()=>P().lvl,resist:()=>P().sheet,porte:s=>it(s),
+juge:(t,s)=>{const L=split(t);if(!L.length)return null;const k=L[0].slice(0,300);if(s)want[k]=s;return avec(()=>{const r=jauge(L[0]);if(r.bad)return{bad:1,nom:r.o.name,cls:r.o.cls};const cur=it(r.s),same=cur&&(cur.raw.trim()==r.o.raw.trim()||cur.name==r.o.name&&cur.base==r.o.base);return{...r,cur,same,avis:avisDe(r,cur,same),lignes:rows(r.o,cur,r.s)[0],coul:rcol(r.o),dpsOK:gk(r.s)!='w3'&&(r.s=='w1'||Math.abs(r.dps)>.05),dpsNom:isA()?'DPS':'Puissance'}})},
+compare:t=>{const L=split(t);if(!L.length)return;S.cin=$('cin').value=[L[0],...split(S.cin).filter(x=>x!=L[0])].slice(0,12).join('\\n\\n');tab='cmp';upd();scrollTo(0,0)}};
+window.claude?.hot?.snapshot("""),
+ ('</script></body></html>', '</script>\n<script src="site/mini.js"></script></body></html>'),
+ # Comparer : la mini-fenêtre d'abord, puis le texte collé
+ ('<h2>Comparer des objets</h2>', '<h2>Comparer des objets</h2>\n<div class="mini-pub"><div><b>En jeu, sans quitter PoE2</b><p id="mini-info">La mini-fenêtre reste devant le jeu : <kbd>Ctrl</kbd> + <kbd>C</kbd> sur un objet, un clic, et tu as le verdict.</p></div><button class="go" data-mini="1">Ouvrir la mini-fenêtre</button></div>'),
+ ("C'est exact et ça n'utilise pas Claude. Ce que Claude a lu apparaît aussi ici : corrige une valeur et la comparaison suit.", 'Tu peux corriger une valeur : la comparaison suit.'),
+ # Vendre : texte copié en jeu, pas de capture
+ ("Capture l'objet à vendre, en jeu ou sur le site de trade, puis colle-le ici. Tu obtiens son prix en Exalted et sa tendance.", "En jeu, fais Ctrl+C sur l'objet à vendre, puis Ctrl+V ici. Tu obtiens son prix en Exalted et sa tendance."),
+ ('<label class="shot" id="vshot"><input type="file" id="vimg" accept="image/*"><span><b id="vsl">Colle la capture de ton objet</b>ou clique pour choisir une image. En jeu, Ctrl+C sur l\'objet puis Ctrl+V ici marche aussi.</span></label>', '<div class="shot" id="vshot"><input type="file" id="vimg" hidden><span><b id="vsl">Colle ton objet ici</b>Ctrl+C en jeu, puis Ctrl+V n\'importe où sur cette page.</span></div>'),
+ ("'Colle maintenant la capture des annonces':v?'Colle un autre objet':'Colle la capture de ton objet'", "'Colle un autre objet':v?'Colle un autre objet':'Colle ton objet ici'"),
+ ("<li>Capture les premières avec leur prix (Win + Maj + S).</li><li>Colle la capture ici : je te donne le prix de vente en Exalted.</li>", "<li>Ignore les deux ou trois premières, souvent fausses, et regarde le prix des suivantes.</li><li>Poste le tien un peu en dessous pour le vendre vite.</li>"),
+ ("en capture ou en texte.", "en texte."),
+ ("Je n\\'ai reconnu aucune stat : recommence avec une capture plus nette.", "Je n\\'ai reconnu aucune stat : recopie l\\'objet en jeu avec Ctrl+C."),
+ ("Ouvre les annonces, capture-les et colle-les ici.", "Ouvre les annonces pour voir à combien il se vend."),
+ # mode d'emploi et création de personnage
+ ('et colle deux captures : ta fiche et ta compétence principale. Claude en déduit le build.', 'et remplis ta fiche. Tu as déjà ton personnage sur la version Claude ? Copie son code là-bas, puis choisis «&nbsp;Charger le code d\'un ami&nbsp;» ici.'),
+ ("Sur le site de trade, capture l'annonce et colle-la dans Comparer : Claude lit les stats et le prix. En jeu, copie l'objet", "En jeu, copie l'objet"),
+ ('puis envoie ton code à celui qui t\'a partagé la page. Il le transmet à Claude, qui ajoute ton build avec ses vraies priorités.', 'puis envoie ton code à celui qui t\'a partagé la page : il ajoutera ton build avec ses vraies priorités.'),
+ ("puis envoie le code de ton personnage à celui qui t'a partagé cette page : il le transmettra à Claude, qui ajoutera ton build.", "puis envoie le code de ton personnage à celui qui t'a partagé cette page : il ajoutera ton build."),
+])
+retouche('cours/cours.js', [
+ (""" Une lecture en direct passe par ton compte Firecrawl et utilise 1 à 3 pages ; l'automatique ne tourne que si cette page est ouverte.""", ''),
+ ("""<button class="go" data-now="1" ${busy?'disabled':''}>${busy?'Lecture du prix…':'Actualiser maintenant'}</button><label class="row s">Actualisation <select data-c="i">${EVERY.map(([v,t])=>`<option value="${v}" ${v==r.i?'selected':''}>${t}</option>`).join('')}</select></label>""", ''),
+])
+if os.path.abspath(f'{ICI}/../site') != os.path.abspath(f'{out}/site'): shutil.copytree(f'{ICI}/../site', f'{out}/site', dirs_exist_ok=True)
+print('site prêt dans', out)
