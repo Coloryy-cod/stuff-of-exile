@@ -4,3 +4,6 @@
 .mini-pub>div{flex:1 1 320px}.mini-pub b{font:600 19px/1.2 var(--fell);color:var(--gold)}.mini-pub p{margin:4px 0 0}
 .mini-pub kbd{font-size:14px}
 #vshot{cursor:default}
+/* premier passage : l'accueil tient la place des onglets qui parlent de ton personnage */
+#bienvenue{display:none;max-width:680px;margin:0 0 30px}.neuf #bienvenue{display:block}#bienvenue .row{margin:18px 0}
+.neuf #side,.neuf #t-moi,.neuf #t-stuff,.neuf #t-dps{display:none!important}

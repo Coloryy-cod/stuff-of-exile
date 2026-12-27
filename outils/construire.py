@@ -39,6 +39,12 @@ juge:(t,s)=>{const L=split(t);if(!L.length)return null;const k=L[0].slice(0,300)
 compare:t=>{const L=split(t);if(!L.length)return;S.cin=$('cin').value=[L[0],...split(S.cin).filter(x=>x!=L[0])].slice(0,12).join('\\n\\n');tab='cmp';upd();scrollTo(0,0)}};
 window.claude?.hot?.snapshot("""),
  ('</script></body></html>', '</script>\n<script src="site/mini.js"></script></body></html>'),
+ # premier passage : un accueil vide, pas le personnage de l'auteur. Dès qu'un vrai personnage existe, la fiche vide disparaît
+ ("const seed=()=>{const p=mk('Duelist Cyclone',{...RAW},{id:'duel',savedAt:0,sheet:{life:1003,fire:72,cold:95,light:67,chaos:0,str:86,dex:74,int:37},orbs:{ex:21,ch:5,div:2}});p.par.dps=5466;p.v3=1;",
+  "const neuf=p=>p.id=='vide'&&p.name=='Ton personnage'&&!Object.keys(p.items).length&&!p.sheet.life,seed=()=>{const p=mk('Ton personnage',{},{id:'vide',savedAt:0,lvl:1,build:'attaque',cls:'',skill:'',sheet:{life:0,fire:0,cold:0,light:0,chaos:0,str:0,dex:0,int:0}});p.v3=1;"),
+ ('save=()=>{stamp();', "save=()=>{document.body.classList.toggle('neuf',neuf(P()));stamp();"),
+ ('upd=()=>{calcule();', 'upd=()=>{if(S.ps.length>1)S.ps=S.ps.filter(p=>p.id==S.cur||!neuf(p));calcule();'),
+ ('<section id="t-moi">', """<section id="bienvenue"><h2>Bienvenue</h2><p>Ajoute ton personnage : chaque pièce reçoit une note, et tu sais quoi changer en premier.</p><div class="row"><button data-do="new" class="go">Nouveau personnage</button><button data-do="load">Charger un code</button></div><p class="s dim">Tu l'as déjà sur la version Claude, ou un ami t'a envoyé le sien ? Choisis «&nbsp;Charger un code&nbsp;». Ton personnage reste dans ce navigateur.</p></section>\n<section id="t-moi">"""),
  # Comparer : la mini-fenêtre d'abord, puis le texte collé
  ('<h2>Comparer des objets</h2>', '<h2>Comparer des objets</h2>\n<div class="mini-pub"><div><b>En jeu, sans quitter PoE2</b><p id="mini-info">La mini-fenêtre reste devant le jeu : <kbd>Ctrl</kbd> + <kbd>C</kbd> sur un objet, un clic, et tu as le verdict.</p></div><button class="go" data-mini="1">Ouvrir la mini-fenêtre</button></div>'),
  ("C'est exact et ça n'utilise pas Claude. Ce que Claude a lu apparaît aussi ici : corrige une valeur et la comparaison suit.", 'Tu peux corriger une valeur : la comparaison suit.'),
