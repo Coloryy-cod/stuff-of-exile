@@ -95,11 +95,15 @@ ${b.rates.length?`<p class="mid">Non reconnu : ${b.rates.map(E).join(', ')}. Cop
   $('ok').onclick=()=>go(b.fiche);if($('okc'))$('okc').onclick=()=>go({...h});
 }
 
-/* une seule lecture du presse-papiers par geste du joueur */
+/* Chrome refuse la lecture tant que la mini-fenêtre n'a pas pris la main sur le jeu : on attend qu'elle l'ait, une seconde au plus */
+const active=()=>new Promise(k=>{if(!w||w.document.hasFocus())return k();const f=()=>{clearTimeout(z);w?.removeEventListener('focus',f);k()},z=setTimeout(f,1000);w.addEventListener('focus',f);w.focus()});
+/* une seule lecture du presse-papiers par geste du joueur ; un refus n'a rien lu, il est retenté une fois */
 async function lis(scan){
-  if(occupe)return;occupe=true;let t='';
-  try{t=await w.navigator.clipboard.readText()}catch(e){tour++;montre('<p class="mid">Le navigateur a refusé la lecture. Fais <kbd>Ctrl</kbd> + <kbd>V</kbd> ici à la place.</p>');return}finally{occupe=false}
-  if(w)recoit(t,scan)}
+  if(occupe||!w)return;occupe=true;let t=null,err;
+  try{for(let i=0;i<2&&t==null&&w;i++){await active();try{t=await w.navigator.clipboard.readText()}catch(e){err=e;await new Promise(k=>setTimeout(k,150))}}}finally{occupe=false}
+  if(!w)return;if(t!=null)return recoit(t,scan);
+  console.error(err);tour++;let etat='';try{etat=(await w.navigator.permissions.query({name:'clipboard-read'})).state}catch(e){}
+  montre(etat=='denied'?'<p class="mid">Le presse-papiers est bloqué pour ce site.</p><p>Sur la page du site, clique sur l\'icône à gauche de l\'adresse et autorise « Presse-papiers ». En attendant, <kbd>Ctrl</kbd> + <kbd>V</kbd> ici marche aussi.</p>':`<p class="mid">La lecture n'a pas marché.</p><p>Reclique ici, ou fais <kbd>Ctrl</kbd> + <kbd>V</kbd> dans cette fenêtre.</p><p class="dim">Détail : ${A().E(err?.name)}, ${w.document.hasFocus()?'fenêtre active':'fenêtre inactive'}.</p>`)}
 function recoit(t,scan){if(SOE_SCAN.ressemble(t))return scanne(t);return scan?aide():rend(t)}
 async function ouvre(){
   if(w){w.focus();return}
