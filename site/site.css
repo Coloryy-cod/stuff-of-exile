@@ -7,3 +7,12 @@
 /* premier passage : l'accueil tient la place des onglets qui parlent de ton personnage */
 #bienvenue{display:none;max-width:680px;margin:0 0 30px}.neuf #bienvenue{display:block}#bienvenue .row{margin:18px 0}
 .neuf #side,.neuf #t-moi,.neuf #t-stuff,.neuf #t-dps{display:none!important}
+/* billets de Triman, lot 1 */
+.sans-side #side{display:none}
+@media(min-width:1180px){.sans-side main.w,.sans-side>.ft{grid-column:1/-1}}
+#nb span:first-child b,#moi-n span:first-child b{font-size:58px}#nb span:first-child,#moi-n span:first-child{font-size:21px;gap:12px}
+.def{margin:0 0 12px}.def div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0}.def dt{color:var(--dim)}.def dd{margin:0;font-weight:700;text-align:right}.def small{font-weight:400;color:var(--dim)}
+.q-c small{display:block;margin:2px 0 6px}
+.colle-haut{position:sticky;top:8px;z-index:3;padding:10px 14px;background:#140c0a;border:1px solid var(--line)}
+.prep{list-style:none;display:flex;flex-wrap:wrap;gap:10px 40px;margin:0 0 30px;padding:0}.prep li{flex:1 1 280px}.prep span{display:block}
+#bulle{position:fixed;z-index:60;max-width:300px;padding:9px 13px;background:#140c0a;color:var(--ink);border:1px solid var(--gold);font-size:15px;line-height:1.35;pointer-events:none}

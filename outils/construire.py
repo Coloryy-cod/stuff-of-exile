@@ -31,7 +31,45 @@ jauge2 = jauge.replace('c.find(x=>x.s==want[k])||d', 'c.find(x=>x.s==want[k])||c
 if jauge2 == jauge: sys.exit("jauge : choix de l'emplacement introuvable")
 lis = lambda f: open(f'{ICI}/{f}', encoding='utf8').read().rstrip('\n')
 
-retouche('index.html', [
+# billets de Triman, lot 1 (28 décembre 2026)
+BILLETS = [
+ # Survie seulement dans Mon perso, date des prix seulement dans Marché
+ ("majNote();rVit();R[tab]();", "document.body.classList.toggle('sans-side',famDe(tab)!='perso');$('maj').hidden=famDe(tab)!='marche';majNote();rVit();R[tab]();"),
+ # Ma fiche accepte l'armure et l'évasion ; Survie montre mana et défenses au-dessus des résistances
+ ("['spirit','Esprit']],lien=", "['spirit','Esprit'],['ar','Armure'],['ev','Évasion']],lien="),
+ ("spirit:pl.spirit||''}", "spirit:pl.spirit||'',ar:pl.ar||'',ev:pl.ev||''}"),
+ ("<small>sur ${n0(g)}</small></b></div><div>`+", "<small>sur ${n0(g)}</small></b></div><div>`+defHtml()+"),
+ ("function rVit(){", lis('soe-survie.js') + "\nfunction rVit(){"),
+ # case de collage : dire ce qu'elle fait vraiment
+ ('Mettre à jour une pièce<textarea id="colle"', 'Mettre à jour une pièce existante (nouveau mod, reforge, nouvelle châsse…)<small class="dim">Une autre pièce remplit un emplacement vide. S\'il est pris, elle part dans Comparer.</small><textarea id="colle"'),
+ # bulles d'aide de Comparer
+ ('data-eq="${i}">Je l\'équipe', 'data-eq="${i}" data-bulle="Remplace ta pièce actuelle par celle-ci dans ton équipement. Ctrl+Z annule.">Je l\'équipe'),
+ ('data-lk="${i}">Verrouiller', 'data-lk="${i}" data-bulle="Prend cet objet comme référence : les suivants se comparent à lui. Ton vrai équipement ne bouge pas.">Verrouiller'),
+ # fiche de build : accès direct au mode d'emploi
+ ("et tu peux les régler dans le mode d\\'emploi.</p>'", "et tu peux les régler toi-même.</p><div class=\"row\"><button data-aide=\"mode\">Mode d\\'emploi</button><button data-aide=\"buts\">Régler mes objectifs</button></div>'"),
+ ("</button>`).join('')}</div></div>\n<p>${st.name}, niveaux", "</button>`).join('')}</div><button data-aide=\"mode\">Mode d'emploi</button></div>\n<p>${st.name}, niveaux"),
+ ('<h2 style="margin-top:34px">Mode d\'emploi</h2>', '<h2 id="mode" tabindex="-1" style="margin-top:34px">Mode d\'emploi</h2>'),
+ ('<details><summary>Régler les objectifs du build</summary>', '<details id="buts"><summary>Régler les objectifs du build</summary>'),
+ # Craft : partir de la bonne base, puis des mods possibles
+ ('<h2>Crafter ou acheter ?</h2>', lis('craft-liens.html') + '\n<h2>Crafter ou acheter ?</h2>'),
+ # Infos pratiques : l'arbre dans le jeu
+ ('<li><button data-arbre="1">Arbre de ton guide</button><span>Importe-le dans le planificateur du jeu : la marche à suivre est dans Build, page Arbre.</span></li>', lis('arbre-jeu.html')),
+ # bonus de l'histoire : l'Esprit s'ajoute à la fiche, les pourcentages sont dits, le message reste visible
+ ("\"+30 d'Esprit\",{}],['garukhan'", "\"+30 d'Esprit\",{spirit:30}],['garukhan'"),
+ ("\"+30 d'Esprit\",{}],['blackjaw'", "\"+30 d'Esprit\",{spirit:30}],['blackjaw'"),
+ ("\"+40 d'Esprit\",{}]", "\"+40 d'Esprit\",{spirit:40}]"),
+ ("\"+10 d'Esprit\",{}]", "\"+10 d'Esprit\",{spirit:10}]"),
+ ("'+5 % de mana maximal',{}]", "'+5 % de mana maximal',{manap:5}]"),
+ ("'+5 % de vie maximale',{}]", "'+5 % de vie maximale',{lifep:5}]"),
+ ("'+5 % de vie et de mana',{}]", "'+5 % de vie et de mana',{lifep:5,manap:5}]"),
+ ("d={};for(const k of KS){const x=", "d={};for(const k of[...KS,'spirit']){const x="),
+ ("for(const k in hD.d)p.sheet[k]+=hD.d[k];", "for(const k in hD.d)k=='spirit'?p.plus={...p.plus,spirit:Math.max(0,(p.plus?.spirit||0)+hD.d[k])}:p.sheet[k]+=hD.d[k];"),
+ ("int:'Intelligence',chaos:'Chaos'};\nfunction rHist", "int:'Intelligence',chaos:'Chaos',spirit:'Esprit'};\nfunction rHist"),
+ ('${dd?`<p class="mid" role="status">', '${hBilan()}${dd?`<p class="mid colle-haut" role="status">'),
+ ("let hMsg=null,hBusy=0;", lis('soe-histoire.js') + "\nlet hMsg=null,hBusy=0;"),
+]
+
+retouche('index.html', BILLETS + [
  # le pont remplace les fonctions fournies par Claude, avant tout autre script
  ('<title>Stuff of Exile</title>', '<title>Stuff of Exile</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="habit/logo.webp">\n<script src="site/pont.js"></script><link rel="stylesheet" href="site/site.css">'),
  # une seule façon de juger un objet, partagée par l'onglet Comparer et la mini-fenêtre
@@ -41,7 +79,7 @@ retouche('index.html', [
  ('const cur=it(r.s),same=cur&&(cur.raw.trim()==r.o.raw.trim()||cur.name==r.o.name&&cur.base==r.o.base),wp=', 'const cur=it(r.s),same=pareil(r.o,cur),wp='),
  ("why=same||!cur||r.no?''", "why=v[2]?v[2]:same||!cur||r.no?''"),
  ('window.claude?.hot?.snapshot(', lis('soe-export.js') + '\nwindow.claude?.hot?.snapshot('),
- ('</script></body></html>', '</script>\n<script src="site/scan.js"></script><script src="site/mini.js"></script></body></html>'),
+ ('</script></body></html>', '</script>\n<script src="site/scan.js"></script><script src="site/mini.js"></script><script src="site/aide.js"></script></body></html>'),
  # premier passage : un accueil vide, pas le personnage de l'auteur. Dès qu'un vrai personnage existe, la fiche vide disparaît
  ("const seed=()=>{const p=mk('Duelist Cyclone',{...RAW},{id:'duel',savedAt:0,sheet:{life:1003,fire:72,cold:95,light:67,chaos:0,str:86,dex:74,int:37},orbs:{ex:21,ch:5,div:2}});p.par.dps=5466;p.v3=1;",
   "const neuf=p=>p.id=='vide'&&p.name=='Ton personnage'&&!Object.keys(p.items).length&&!p.sheet.life,seed=()=>{const p=mk('Ton personnage',{},{id:'vide',savedAt:0,lvl:1,build:'attaque',cls:'',skill:'',sheet:{life:0,fire:0,cold:0,light:0,chaos:0,str:0,dex:0,int:0}});p.v3=1;"),

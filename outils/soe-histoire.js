@@ -1,0 +1,2 @@
+/* ce que donnent tous les bonus cochés ; les pourcentages dépendent de l'arbre : on les montre sans les calculer */
+function hBilan(){const e=hEff(),L=Object.keys(HN).filter(k=>e[k]).map(k=>`${HN[k]} +${e[k]}${EL[k]||k=='chaos'?' %':''}`);if(e.lifep)L.push(`Vie max +${e.lifep} %`);if(e.manap)L.push(`Mana max +${e.manap} %`);return L.length?`<p class="s"><b>Bonus cochés :</b> ${L.join(' · ')}.${e.lifep||e.manap?' <span class="dim">Les % de vie et de mana sont déjà dans les totaux de ta fiche en jeu.</span>':''}</p>`:''}
