@@ -3,4 +3,5 @@
 .c-r{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:center;margin-bottom:8px}.c-r p{margin:0}.c-r p:first-child{display:flex;gap:14px;align-items:center}.c-r b{font:500 58px/1 var(--sans);color:var(--gold);font-variant-numeric:lining-nums}.c-r span{font-size:18px;line-height:1.25}
 #cours svg{display:block;max-width:100%;height:auto;margin:6px 0}#cours svg text{fill:var(--dim);font:14px var(--sans)}#cours svg .c-v{fill:var(--gold);font-weight:700;font-size:17px;paint-order:stroke;stroke:#0d0c0b;stroke-width:4px}#cours polyline{fill:none;stroke:var(--steel);stroke-width:2.5;stroke-linejoin:round}#cours circle{fill:var(--gold)}.c-l{stroke:var(--line)}.c-x{stroke:var(--steel);stroke-dasharray:3 4;opacity:.6}
 .c-u{margin:16px 0 10px;gap:10px 18px}
-@media(max-width:560px){.c-f{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}.c-f button{min-width:44px;padding:2px}.c-r b{font-size:46px}}
+.c-h{margin:30px 0 8px}.c-t{max-width:860px;font-variant-numeric:lining-nums tabular-nums}.c-t th:not(:first-child),.c-t td:not(:first-child){text-align:right}.c-t td:not(:first-child){white-space:nowrap}.c-t b{color:var(--gold)}
+@media(max-width:560px){.c-t{font-size:14.5px}.c-t th{font-size:13px}.c-f{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}.c-f button{min-width:44px;padding:2px}.c-r b{font-size:46px}}

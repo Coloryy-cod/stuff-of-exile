@@ -106,6 +106,15 @@ retouche('index.html', BILLETS + [
 retouche('cours/cours.js', [
  (""" Une lecture en direct passe par ton compte Firecrawl et utilise 1 à 3 pages ; l'automatique ne tourne que si cette page est ouverte.""", ''),
  ("""<button class="go" data-now="1" ${busy?'disabled':''}>${busy?'Lecture du prix…':'Actualiser maintenant'}</button><label class="row s">Actualisation <select data-c="i">${EVERY.map(([v,t])=>`<option value="${v}" ${v==r.i?'selected':''}>${t}</option>`).join('')}</select></label>""", ''),
+ # le marché complet est relevé une fois par semaine : le dire, et donner toutes les orbes en Exalted
+ ("${live?'Prix lus en direct':'Relevé du jour'} le ${A.jour(at)} à ${A.heure(at)}</span>", "${live?'Prix lus en direct':'Prix actualisés une fois par semaine, le vendredi. Dernier relevé'} le ${A.jour(at)} à ${A.heure(at)}</span>"),
+ ("Aucun prix d\\'orbe dans le relevé du jour.", "Aucun prix d\\'orbe dans le dernier relevé."),
+ ("tu gardes le relevé du jour.", "tu gardes le dernier relevé."),
+ ("function rend(){", lis('cours-tableau.js') + "\nfunction rend(){"),
+ ("\n el.innerHTML=h}", "\n el.innerHTML=h+tableau()}"),
+])
+retouche('cours/cours.css', [
+ ("@media(max-width:560px){.c-f{", ".c-h{margin:30px 0 8px}.c-t{max-width:860px;font-variant-numeric:lining-nums tabular-nums}.c-t th:not(:first-child),.c-t td:not(:first-child){text-align:right}.c-t td:not(:first-child){white-space:nowrap}.c-t b{color:var(--gold)}\n@media(max-width:560px){.c-t{font-size:14.5px}.c-t th{font-size:13px}.c-f{"),
 ])
 if os.path.abspath(f'{ICI}/../site') != os.path.abspath(f'{out}/site'): shutil.copytree(f'{ICI}/../site', f'{out}/site', dirs_exist_ok=True)
 print('site prêt dans', out)
