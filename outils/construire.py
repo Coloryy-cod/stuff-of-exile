@@ -34,7 +34,7 @@ lis = lambda f: open(f'{ICI}/{f}', encoding='utf8').read().rstrip('\n')
 # billets de Triman, lot 1 (28 décembre 2026)
 BILLETS = [
  # Survie seulement dans Mon perso, date des prix seulement dans Marché
- ("majNote();rVit();R[tab]();", "document.body.classList.toggle('sans-side',famDe(tab)!='perso');$('maj').hidden=famDe(tab)!='marche';majNote();rVit();R[tab]();"),
+ ("majNote();rVit();R[tab]();", "document.body.classList.toggle('sans-side',famDe(tab)!='perso');$('maj').hidden=famDe(tab)!='marche'||tab=='cours';majNote();rVit();R[tab]();"),
  # Ma fiche accepte l'armure et l'évasion ; Survie montre mana et défenses au-dessus des résistances
  ("['spirit','Esprit']],lien=", "['spirit','Esprit'],['ar','Armure'],['ev','Évasion']],lien="),
  ("spirit:pl.spirit||''}", "spirit:pl.spirit||'',ar:pl.ar||'',ev:pl.ev||''}"),
@@ -107,7 +107,7 @@ retouche('cours/cours.js', [
  (""" Une lecture en direct passe par ton compte Firecrawl et utilise 1 à 3 pages ; l'automatique ne tourne que si cette page est ouverte.""", ''),
  ("""<button class="go" data-now="1" ${busy?'disabled':''}>${busy?'Lecture du prix…':'Actualiser maintenant'}</button><label class="row s">Actualisation <select data-c="i">${EVERY.map(([v,t])=>`<option value="${v}" ${v==r.i?'selected':''}>${t}</option>`).join('')}</select></label>""", ''),
  # le marché complet est relevé une fois par semaine : le dire, et donner toutes les orbes en Exalted
- ("${live?'Prix lus en direct':'Relevé du jour'} le ${A.jour(at)} à ${A.heure(at)}</span>", "${live?'Prix lus en direct':'Prix actualisés une fois par semaine, le vendredi. Dernier relevé'} le ${A.jour(at)} à ${A.heure(at)}</span>"),
+ ("${live?'Prix lus en direct':'Relevé du jour'} le ${A.jour(at)} à ${A.heure(at)}</span>", "${live?'Prix lus en direct':'Prix actualisés une fois par semaine, le vendredi. Dernier relevé'} le ${A.jour(at)} à ${A.heure(at)}.${live?'':` Prochaine actualisation : ${prochain()}.`}</span>"),
  ("Aucun prix d\\'orbe dans le relevé du jour.", "Aucun prix d\\'orbe dans le dernier relevé."),
  ("tu gardes le relevé du jour.", "tu gardes le dernier relevé."),
  ("function rend(){", lis('cours-tableau.js') + "\nfunction rend(){"),
