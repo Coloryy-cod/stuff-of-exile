@@ -2,7 +2,7 @@
    Les prix et le ladder viennent des fichiers data/*.js, que Claude met à jour. Les personnages restent dans le navigateur.
    Lecture d'image, compte et connecteurs n'existent pas ici : use() répond null et la page s'adapte. */
 {
-const F={'prices/current':'prix','prices/market':'marche','ladder/current':'ladder','ladder/stuff':'stuff'},recu={},att={};
+const F={'prices/current':'prix','prices/market':'marche','prices/orbes':'orbes','ladder/current':'ladder','ladder/stuff':'stuff'},recu={},att={};
 window.SOE_DATA=(k,v)=>{recu[k]=v};
 /* le jour et l'heure dans l'adresse : une donnée fraîche n'attend pas l'expiration du cache */
 const charge=k=>att[k]??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='data/'+F[k]+'.js?'+Math.floor(Date.now()/36e5);s.onload=()=>recu[k]?ok(recu[k]):ko(new Error(k));s.onerror=()=>ko(new Error(k));document.head.append(s)});

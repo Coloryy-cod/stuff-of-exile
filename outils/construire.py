@@ -70,6 +70,10 @@ BILLETS = [
 ]
 
 retouche('index.html', BILLETS + [
+ # onglet Cours : les orbes sont relevées chaque jour, à part du marché complet du vendredi
+ ("/* noms français et identifiants de stats : gros fichier", lis('orbes.js') + "\n/* noms français et identifiants de stats : gros fichier"),
+ ('MK:()=>MK,E', 'MK:oMarche,E'),
+ ('charge:vCharge,', 'charge:()=>Promise.all([vCharge(),oCharge()]),'),
  # le pont remplace les fonctions fournies par Claude, avant tout autre script
  ('<title>Stuff of Exile</title>', '<title>Stuff of Exile</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="habit/logo.webp">\n<script src="site/pont.js"></script><link rel="stylesheet" href="site/site.css">'),
  # une seule façon de juger un objet, partagée par l'onglet Comparer et la mini-fenêtre
@@ -106,8 +110,8 @@ retouche('index.html', BILLETS + [
 retouche('cours/cours.js', [
  (""" Une lecture en direct passe par ton compte Firecrawl et utilise 1 à 3 pages ; l'automatique ne tourne que si cette page est ouverte.""", ''),
  ("""<button class="go" data-now="1" ${busy?'disabled':''}>${busy?'Lecture du prix…':'Actualiser maintenant'}</button><label class="row s">Actualisation <select data-c="i">${EVERY.map(([v,t])=>`<option value="${v}" ${v==r.i?'selected':''}>${t}</option>`).join('')}</select></label>""", ''),
- # le marché complet est relevé une fois par semaine : le dire, et donner toutes les orbes en Exalted
- ("${live?'Prix lus en direct':'Relevé du jour'} le ${A.jour(at)} à ${A.heure(at)}</span>", "${live?'Prix lus en direct':'Prix actualisés une fois par semaine, le vendredi. Dernier relevé'} le ${A.jour(at)} à ${A.heure(at)}.${live?'':` Prochaine actualisation : ${prochain()}.`}</span>"),
+ # les orbes sont relevées chaque jour : le dire, et donner toutes les orbes en Exalted
+ ("${live?'Prix lus en direct':'Relevé du jour'} le ${A.jour(at)} à ${A.heure(at)}</span>", "${live?'Prix lus en direct':M.quo?'Prix actualisés chaque jour. Dernier relevé':'Dernier relevé'} le ${A.jour(at)} à ${A.heure(at)}.${live||!M.quo?'':` Prochaine actualisation : ${prochain()}.`}</span>"),
  ("Aucun prix d\\'orbe dans le relevé du jour.", "Aucun prix d\\'orbe dans le dernier relevé."),
  ("tu gardes le relevé du jour.", "tu gardes le dernier relevé."),
  ("function rend(){", lis('cours-tableau.js') + "\nfunction rend(){"),

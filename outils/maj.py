@@ -4,10 +4,11 @@
    Reconnaît chaque document à sa forme, refuse ce qui est abîmé, d'une autre date plus ancienne ou anormal."""
 import json, os, re, sys
 site, fichiers = sys.argv[1], sys.argv[2:]
-NOM = {'prix': 'prices/current', 'marche': 'prices/market', 'ladder': 'ladder/current'}
+NOM = {'prix': 'prices/current', 'marche': 'prices/market', 'orbes': 'prices/orbes', 'ladder': 'ladder/current'}
 def forme(d):
     if not isinstance(d, dict) or not re.match(r'\d{4}-\d\d-\d\dT', str(d.get('updatedAt'))): return
     if isinstance(d.get('uniques'), list) and isinstance(d.get('items'), list) and len(d['uniques']) > 100 and len(d['items']) > 100 and d.get('divine', 0) > 0: return 'marche'
+    if 'uniques' not in d and isinstance(d.get('items'), list) and len(d['items']) >= 30 and all('|Currency|' in str(x) for x in d['items']) and d.get('divine', 0) > 0: return 'orbes'
     if isinstance(d.get('asc'), list) and isinstance(d.get('classes'), dict) and len(d['classes']) >= 8: return 'ladder'
     i = d.get('items')
     if isinstance(i, dict) and i.get('divine', 0) > 0 and i.get('chaos', 0) > 0 and all(isinstance(v, (int, float)) for v in i.values()): return 'prix'
