@@ -70,6 +70,12 @@ BILLETS = [
 ]
 
 retouche('index.html', BILLETS + [
+ # Acheter : recherche large par défaut, la stricte reste à côté
+ ('function tiers0(s,s0){', lis('recherche-large.js') + '\n' + 'function tiers0(s,s0){'),
+ ('<span class="px">${n0(b[i][0])} à ${n0(b[i][1])} Ex</span><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Voir les annonces</a>', '<span class="px">jusqu\'à ${n0(b[i][1])} Ex</span><span class="gam-l"><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(elargit(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))),t[i].gain))}">Voir les annonces</a><a class="s" target="_blank" rel="noopener" aria-label="Recherche stricte, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Recherche stricte</a></span>'),
+ ("return link(al(s),t[0],pr[0][0],pr[1][1],'',b[1])}", "return elargit(link(al(s),t[0],pr[0][0],pr[1][1],'',b[1]),t[0].gain)}"),
+ ("Exigé pour garder ton stuff, au moins : ${L.join(', ')}.", "Pour garder ton stuff, il te faudrait au moins : ${L.join(', ')}. Seule la recherche stricte l'exige : avant d'acheter, colle l'objet dans Comparer."),
+ ('Le prix minimum écarte une partie des fausses annonces. Saute quand même les premières lignes et compare-en une dizaine.', "« Voir les annonces » cherche large : minimums baissés d'un quart, résistances comptées ensemble, aucun prix minimum. « Recherche stricte » exige tout à la fois et peut ne rien trouver. Compare une dizaine d'annonces avant d'acheter."),
  # onglet Cours : les orbes sont relevées chaque jour, à part du marché complet du vendredi
  ("/* noms français et identifiants de stats : gros fichier", lis('orbes.js') + "\n/* noms français et identifiants de stats : gros fichier"),
  ('MK:()=>MK,E', 'MK:oMarche,E'),
