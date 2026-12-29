@@ -70,6 +70,16 @@ BILLETS = [
 ]
 
 retouche('index.html', BILLETS + [
+ # notes : les uniques portés par les meilleurs gardent leur note à tout palier
+ ('(Spire de Ryslatha|Ryslatha\'s Coil)$/i.test(o.name)&&stageIx()>1,x=>Math.max(x,8),"Jamais sous A en fin de jeu : elle', '(Spire de Ryslatha|Ryslatha\'s Coil)$/i.test(o.name),x=>Math.max(x,8),"Jamais sous A, dès que tu peux la porter : elle'),
+ ('[o=>BEREK.test(o.name)&&stageIx()>1,x=>Math.max(x,8),"Jamais sous A en fin de jeu : elle', '[o=>BEREK.test(o.name),x=>Math.max(x,8),"Jamais sous A, dès que tu peux la porter : elle'),
+ ('(Commandement constrictif|Constricting Command)$/i.test(o.name)&&stageIx()>1,x=>Math.max(x,8),"Jamais sous A en fin de jeu : deux des cinq meilleurs Cyclone le portent."]', '(Commandement constrictif|Constricting Command)$/i.test(o.name),x=>Math.max(x,8),"Jamais sous A, dès que tu peux le porter : deux des cinq meilleurs Cyclone le portent.",1],[o=>/^(Chasseur de têtes|Headhunter)$/i.test(o.name),x=>Math.max(x,8),"Jamais sous A : quatre des quinze meilleurs Duelist relevés la portent, et son effet ne se lit pas dans ses stats.",1],[o=>/^(Insoumission à la Destinée|Defiance of Destiny)$/i.test(o.name),x=>Math.max(x,8),"Jamais sous A : trois des quinze meilleurs Duelist relevés la portent, et son effet ne se lit pas dans ses stats.",1]'),
+ ('ses effets sur la Parade servent à Engage et Gladiator\'s Prowess, ses dégâts ne comptent pas."]', 'ses effets sur la Parade servent à Engage et Gladiator\'s Prowess, ses dégâts ne comptent pas.",1]'),
+ ('et ses effets ne se lisent pas dans ses stats."],[o=>/^(Commandement', 'et ses effets ne se lisent pas dans ses stats.",1],[o=>/^(Commandement'),
+ ('"Même note que ton autre bague : elle la copie."]', '"Même note que ton autre bague : elle la copie.",1]'),
+ ('const drain=()=>', "const bonusDe=(o,s)=>isC()||P().cls=='duelist'&&P().build=='attaque'?BONUS.find(b=>(isC()||b[3])&&b[0](o,s)):null,drain=()=>"),
+ ('b=isC()?BONUS.find(b=>b[0](o,s)):null;return{rows', 'b=bonusDe(o,s);return{rows'),
+ ('!(isC()&&BONUS.some(x=>x[0](o,s)))', '!bonusDe(o,s)'),
  # Acheter : recherche large par défaut, la stricte reste à côté
  ('function tiers0(s,s0){', lis('recherche-large.js') + '\n' + 'function tiers0(s,s0){'),
  ('<span class="px">${n0(b[i][0])} à ${n0(b[i][1])} Ex</span><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Voir les annonces</a>', '<span class="px">jusqu\'à ${n0(b[i][1])} Ex</span><span class="gam-l"><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(elargit(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))),t[i].gain))}">Voir les annonces</a><a class="s" target="_blank" rel="noopener" aria-label="Recherche stricte, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Recherche stricte</a></span>'),
