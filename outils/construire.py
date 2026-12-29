@@ -80,6 +80,8 @@ retouche('index.html', BILLETS + [
  ('const drain=()=>', "const bonusDe=(o,s)=>isC()||P().cls=='duelist'&&P().build=='attaque'?BONUS.find(b=>(isC()||b[3])&&b[0](o,s)):null,drain=()=>"),
  ('b=isC()?BONUS.find(b=>b[0](o,s)):null;return{rows', 'b=bonusDe(o,s);return{rows'),
  ('!(isC()&&BONUS.some(x=>x[0](o,s)))', '!bonusDe(o,s)'),
+ # torse des variantes Speed du guide suivi
+ ('[o=>/^(Chasseur de têtes|Headhunter)$/i', '[o=>/^(La Formation déchue|The Fallen Formation)$/i.test(o.name),x=>Math.max(x,8),"Jamais sous A : c\'est le torse des variantes Speed du guide de Ronarray, et ses effets ne se lisent pas dans ses stats."],[o=>/^(Chasseur de têtes|Headhunter)$/i'),
  # Acheter : recherche large par défaut, la stricte reste à côté
  ('function tiers0(s,s0){', lis('recherche-large.js') + '\n' + 'function tiers0(s,s0){'),
  ('<span class="px">${n0(b[i][0])} à ${n0(b[i][1])} Ex</span><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Voir les annonces</a>', '<span class="px">jusqu\'à ${n0(b[i][1])} Ex</span><span class="gam-l"><a class="btn ${i==1?\'go\':\'\'}" target="_blank" rel="noopener" aria-label="Voir les annonces, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(elargit(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))),t[i].gain))}">Voir les annonces</a><a class="s" target="_blank" rel="noopener" aria-label="Recherche stricte, ${t[i].n?t[i].n.toLowerCase():\'gamme \'+n.toLowerCase()}" href="${E(link(s,t[i],...b[i],isC()?\'\':wt(it(s0))))}">Recherche stricte</a></span>'),
